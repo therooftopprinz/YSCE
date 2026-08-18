@@ -25,8 +25,11 @@ fsguimaincanvas.h
 fsguisiminfodialog.h
 )
 
-find_package(CURL CONFIG REQUIRED)
-find_package(nlohmann_json CONFIG REQUIRED)
+find_package(CURL REQUIRED)
+find_package(nlohmann_json 3.2.0 QUIET CONFIG)
+if(NOT nlohmann_json_FOUND)
+	find_package(nlohmann_json REQUIRED)
+endif()
 
 add_library(${TARGET_NAME} ${SRCS} ${HEADERS})
 target_link_libraries(${TARGET_NAME} ${LIB_DEPENDENCY})

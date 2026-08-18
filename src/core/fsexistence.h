@@ -265,6 +265,7 @@ public:
 protected:
 	FsAirplaneProperty prop;
 	int defDamageTolerance; // <- defDamageTolerance is set in FsAirplane::SetProperty
+	mutable unsigned long long visualPreparationSerial[2];
 
 	// Autopilot >>
 	int curAutoPilotIdx;
@@ -314,6 +315,13 @@ private:
 
 
 public:
+	void PrepareVisual(
+	    int levelOfDetail,const YsVec3 &viewPos,const double &ctime,
+	    unsigned long long preparationSerial) const;
+	void DrawPrepared(
+	    int levelOfDetail,
+	    const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,
+	    unsigned int drawFlag) const;
 	virtual void Draw
 	    (int levelOfDetail,  // Zero:Most Detail 1,2,3,....:Rough
 	     const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,const YsVec3 &viewPos,
@@ -321,6 +329,9 @@ public:
 	     const double &ctime) const;
 	virtual void DrawShadow
 	    (const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,const YsMatrix4x4 &projPlnTfm) const;
+	void DrawShadowPrepared(
+	    int levelOfDetail,
+	    const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,const YsMatrix4x4 &projPlnTfm) const;
 
 	void AddSmokeToParticleManager(class YsGLParticleManager &partMan,double currentTime,double remainTime) const;
 	void AddSingleSmokeToParticleManager(class YsGLParticleManager &partMan,int smkId,double currentTime,double remainTime) const;
@@ -436,6 +447,7 @@ class FsGround : public FsExistence
 {
 private:
 	YsArray <class FsAutoDrive *> autoDriveStack;  // <- Auto drive will be used from DefaultControl.
+	mutable unsigned long long visualPreparationSerial[2];
 
 public:
 	FsGround();
@@ -449,6 +461,13 @@ public:
 
 	void GetWhereToAim(YsVec3 &pos) const;
 
+	void PrepareVisual(
+	    int levelOfDetail,const YsVec3 &viewPos,const double &ctime,
+	    unsigned long long preparationSerial) const;
+	void DrawPrepared(
+	    int levelOfDetail,
+	    const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,
+	    unsigned int drawFlag) const;
 	virtual void Draw
 	    (int levelOfDetail,
 	     const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,const YsVec3 &viewPos,
@@ -456,6 +475,9 @@ public:
 	     const double &ctime) const;
 	virtual void DrawShadow
 	    (const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,const YsMatrix4x4 &projPlnTfm) const;
+	void DrawShadowPrepared(
+	    int levelOfDetail,
+	    const YsMatrix4x4 &viewTfm,const YsMatrix4x4 &projTfm,const YsMatrix4x4 &projPlnTfm) const;
 
 	virtual YSRESULT GetAttitudeFromRecord(YsAtt3 &att,const double &t) const;
 
